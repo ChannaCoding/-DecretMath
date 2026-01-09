@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=4, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/src/output.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="w-full h-screen">
+    <div x-data="{open:false}" class="w-full h-auto">
+        <div class=" flex w-full h-[13vh] bg-blue-950 text-white justify-between items-centerm p-6">
+            <h1 class="text-3xl font-bold">CHANNA SHOPPING</h1>
+            <ul class="hidden md:flex lg:flex gap-6">
+                <li><a class="text-2xl" href="#" ></a>Home</li>
+                <li><a class="text-2xl" href="#"></a>About</li>
+                <li><a class="text-2xl" href="#"></a>Couse</li>
+                <li><a class="text-2xl" href="#"></a>Contect Us</li> 
+            </ul>
+            <button @click="open=!open" class="md:hidden lg:hidden">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+        <div x-show="open" x-transition class="w-full bg-blue-700 h-auto text-white p-6 md:hidden lg:hidden">
+            <ul class="flex flex-col gap-6">
+                <li><a class="text-2xl" href="#" ></a>Home</li>
+                <li><a class="text-2xl" href="#" ></a>About</li>
+                <li><a class="text-2xl" href="#" ></a>Couse</li>
+                <li><a class="text-2xl" href="#" ></a>Contect Us</li> 
+            </ul>
+        </div>
+    </div>
+    <main class="w-[95%] h-auto m-auto text-center">
+        <h1>Welcome to Etec</h1> 2
+        <p></p>
+        <div>
+
+        </div>
+    </main>
+    
+    
+</body>
+</html>

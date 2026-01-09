@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHANNA SHOPPING</title>
+  <link rel="stylesheet" href="/src/output.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    /* Custom CSS for sticky header and hero section background */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000; /* Ensure header stays on top of other content */
+    }
+
+    .hero-section {
+      /* Example background image - replace with your own image path */
+      background-image: url('https://images.unsplash.com/photo-1510915638515-d45e0d49a463?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Placeholder image, replace with a suitable coffee-related image */
+      background-size: cover;
+      background-position: center;
+      color: white; /* Text color for the hero section */
+      padding: 6rem 0; /* Adjust padding as needed */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh; /* Make the hero section take up a good portion of the viewport height */
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Add some text shadow for better readability */
+    }
+
+    .hero-section h1 {
+      font-size: 3.5rem; /* Larger font size for the welcome message */
+      margin-bottom: 1rem;
+    }
+
+    .hero-section p {
+      font-size: 1.8rem; /* Larger font size for the discount message */
+    }
+
+    /* Optional: Add a subtle overlay to the background image for better text contrast */
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    }
+
+    .hero-content {
+      position: relative; /* To ensure text is above the overlay */
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <div x-data="{ open: false }">
+
+    <header class="flex justify-between items-center bg-blue-950 text-white px-4 md:px-8 py-4 sticky-header">
+      <div class="flex items-center gap-4">
+        <img src="../src/IMAGE/Profile1.jpg" alt="Profile" class="w-25 h-25 rounded-full border-2 border-white" />
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold">CHANNA COFFEE</h1>
+      </div>
+
+      <nav class="hidden md:flex gap-6">
+        <a class="text-base md:text-lg lg:text-xl hover:underline" href="#">Home</a>
+        <a class="text-base md:text-lg lg:text-xl hover:underline" href="#">About</a>
+        <a class="text-base md:text-lg lg:text-xl hover:underline" href="#">Course</a>
+        <a class="text-base md:text-lg lg:text-xl hover:underline" href="#">Contact Us</a>
+      </nav>
+
+      <button @click="open = !open" class="text-2xl md:hidden">
+        <i class="bi bi-list"></i>
+      </button>
+    </header>
+
+    <div x-show="open" x-transition class="md:hidden bg-blue-700 text-white p-4">
+      <nav class="flex flex-col gap-4 text-lg">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Course</a>
+        <a href="#">Contact Us</a>
+      </nav>
+    </div>
+
+    <section class="hero-section relative">
+      <div class="hero-content text-center">
+        <h1 class="font-bold">សូមស្វាគមន៍មកកាន់ COFFEE</h1>
+        <P class="font-bold">មានការបញ្ចុះតម្លៃពិសេស​ ៣០%</P>
+      </div>
+    </section>
+
+    <main class="">
+      
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition-transform duration-300 cursor-pointer max-w-xs w-full mx-auto">
+        <img src="../src/IMAGE/iced-espresso.webp" alt="Product 1" class="w-full h-48 object-cover" />
+        <div class="p-4">
+
+      <h2 class="text-lg font-semibold">Ice-espresso</h2>
+          <p class="text-sm text-gray-600 mt-2">A great product for daily use.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-center sm:items-center mt-4 gap-2">
+            <span class="text-blue-700 font-bold">$19.99</span>
+            <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      
+
+    </main>  
+    <footer class="bg-blue-950 text-white py-4 mt-5">
+      <div class="container text-center">
+        <p>&copy; 2025 CHANNA COFFEE. All rights reserved.</p>
+        <p>Follow us on: 
+          <a href="#" class=" mx-3 hover:text-blue-400 text-xl"><i class="bi bi-facebook"></i></a>
+          <a href="#" class=" mx-3  hover:text-pink-400 text-xl"><i class="bi bi-instagram"></i></a>
+          <a href="#" class=" mx-3  hover:text-sky-400 text-xl"><i class="bi bi-twitter"></i></a>
+        </p>
+      </div>
+    </footer>
+
+ </body>
+</html>

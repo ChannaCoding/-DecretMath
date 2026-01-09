@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHANNA COFFEE</title>
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="/src/output.css" />
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Noto+Serif+Khmer&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Serif Khmer', serif;
+    }
+  </style>
+</head>
+<body class="bg-white" x-data="{ open: false }">
+
+  <!-- Header -->
+  <header class="w-full h-[120px] flex justify-between items-center bg-white text-white px-4 md:px-8 py-4 sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <img src="../src/IMAGE/Profile1.jpg" alt="Profile" class="w-25 h-25 rounded-full border-2 border-white" />
+      <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-[#b15c01]">SCN COFFEE</h1>
+    </div>
+
+    <nav class="hidden md:flex gap-6">
+      <a class="hover:text-yellow-400 font-bold  text-lg text-blue-950" href="#">Home</a>
+      <a class="hover:text-yellow-400 font-bold  text-lg text-blue-950" href="#">Menu</a>
+      <a class="hover:text-yellow-400 font-bold  text-lg text-blue-950" href="#"> Setting</a>
+      <a class="hover:text-yellow-400 font-bold  text-lg text-blue-950" href="#">Location</a>
+      <a class="hover:text-yellow-400 font-bold  text-lg text-blue-950" href="#"> Report</a>
+    </nav>
+
+    <button @click="open = !open" class="text-3xl md:hidden text-blue-900"><i class="bi bi-list"></i></button>
+  </header>
+
+  <!-- Mobile overlay -->
+  <div x-show="open" x-transition.opacity @click="open = false" class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"></div>
+
+  <!-- Mobile Sidebar -->
+  <div x-show="open" x-transition class="md:hidden fixed top-0 left-0 h-full w-64 bg-blue-700 text-white p-4 z-50">
+    <div class="flex justify-between items-center mb-6">
+      <img src="../src/IMAGE/Profile1.jpg" alt="Logo" class="w-10 h-10 rounded-full" />
+      <button @click="open = false" class="text-3xl"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <nav class="flex flex-col gap-5 text-lg">
+      <a href="#" class="flex hover:text-yellow-400 font-bold  items-center gap-3"><i class="bi bi-house"></i> Home</a>
+      <a href="#" class="flex hover:text-yellow-400 font-bold  items-center gap-3"><i class="bi bi-menu-button"></i> Menu</a>
+      <a href="#" class="flex hover:text-yellow-400 font-bold  items-center gap-3"><i class="bi bi-gear"></i> Setting</a>
+      <a href="#" class="flex hover:text-yellow-400 font-bold  items-center gap-3"><i class="bi bi-geo-alt-fill"></i>Location</a>
+      <a href="#" class="flex hover:text-yellow-400 font-bold  items-center gap-3"><i class="bi bi-stack"></i> Login</a>
+      <a href="#" class="flex hover:text-yellow-400 font-bold  items-center gap-3"><i class="bi bi-clipboard-data"></i> Report</a>
+    </nav>
+
+    <div class="absolute bottom-4 left-4 flex items-center gap-3">
+      <i class="bi bi-person-circle text-2xl"></i>
+      <div>
+        <p class="font-bold">CHANNA</p>
+        <p class="text-sm">Channa@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="relative w-full min-h-[70vh] flex items-center justify-center bg-cover bg-center px-4 py-16 text-center shadow-2xs"
+      style="background-image:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=2070&q=80');">
+  
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black-600 backdrop-blur-sm"></div>
+
+    <!-- Text Content -->
+    <div class="relative z-20 px-4">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6" style="font-family: 'Merriweather', serif;">
+        <span class="text-yellow-600 drop-shadow">សូមស្វាគមន៍មកកាន់</span> <span class="text-yellow-500 drop-shadow">SCN COFFEE</span>
+      </h1>
+      <p class="text-2xl md:text-2xl mb-6 font-light text-white">☕ ជម្រើសដ៏ល្អសម្រាប់អ្នកស្រលាញ់កាហ្វេ</p>
+      <a href="#products" class="bg-yellow-400 text-blue-900 px-6 py-3 rounded-full text-lg font-semibold shadow hover:bg-yellow-300 transition mt-4">🛒 ទិញឥឡូវនេះ</a>
+    </div>
+  </main>
+  <main id="products" class="p-6 w-[95%] m-auto flex flex-wrap justify-center items-center gap-6">
+    <span class="text-5xl text-blue-950 font-bold md:items-center lg:items-center">Our Story</span>
+    <p class="text-2xl text-blue-950 md:items-center lg:items-center">Founded in 2016, SCN COFFEE began as a small neighborhood coffee shop with a big dream: to bring the world's finest coffee to our community</p>
+  </main>
+
+  <div class="w-full md:flex md:justify-center md:items-start gap-6 bg-white p-6 rounded-lg shadow-md cursor-pointer">
+  <!-- Info Card -->
+    <div class="w-full md:w-1/2 shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+      <img src="../src/IMAGE/Cofffee cup Bean.jpg" alt="Store Interior" class="rounded-lg shadow-md object-cover w-full h-full" />
+    </div>
+  <!-- Image Preview -->
+    <div class="w-full md:w-1/2 shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+      <img src="../src/IMAGE/coffee cup.webp" alt="Store Interior" class="rounded-lg shadow-md object-cover w-full h-full" />
+    </div>
+</div>
+
+  <main id="products" class="p-6 w-[95%] m-auto flex flex-wrap justify-center items-center gap-6">
+    <span class="text-5xl text-blue-950 font-bold md:items-center lg:items-center">Our Menu</span>
+    <p class="text-2xl text-blue-950 md:items-center lg:items-center">Discover our carefully curated selection of premium coffees and freshly baked pastries, each crafted with the finest ingredients and utmost care.</p>
+  </main>
+
+  <!-- Products -->
+  <main id="products" class="bg-gray-200 p-6 w-[100%] m-auto flex flex-wrap justify-center items-center gap-6 cursor-pointer">
+    <!-- Product Card -->
+     <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/pic/Espresso.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Espresso</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$4.75</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/pic/Americano cup.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Americano</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$5</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/pic/gtfgftfg.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Dalgona coffee</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$4.25</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/pic/Hot chocolate.avif" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Hot chocolate</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$4.75</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/pic/Mocha Coffee.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Mocha Coffee</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$3.5</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/MOCHA ICED CAPP.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">MOCHA ICED CAPP</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$3.5</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Chocolate smoothie.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Chocolate smoothie</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$3.75</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Milkshake.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Milkshake</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$2.75</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Iced vanilla milkshake.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Iced vanilla milkshake</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$5</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Iced Coffee Latte.avif" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Iced vanilla milkshake</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-blue-700 font-bold">$5</span>
+          <button class="bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-800 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <!-- ចង់បន្ថែមបន្ថែម Card ផ្សេងទៀតគ្រាន់តែចម្លង block ទៅបន្ត -->
+  </main>
+
+  <div class="flex justify-center gap-4">
+    <p class="text-lg text-blue-800 mt-14">© 2016 SCN COFFEE. All rights reserved.</p>
+  </div>
+  
+  <!-- Store Information Block -->
+  <div class="w-full md:flex md:justify-center md:items-start gap-6 bg-white p-6 rounded-lg shadow-md ">
+  <!-- Info Card -->
+    <div class="bg-yellow-100 text-gray-800 p-6 rounded-lg w-full h-[40vh] md:w-1/2 mb-6 md:mb-0 shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+      <h3 class="text-xl font-bold mb-4">Store Information</h3>
+
+      <div class="mb-3">
+        <p class="font-semibold flex items-center gap-2">
+          <i class="bi bi-geo-alt text-yellow-600"></i> Address
+        </p>
+        <p class="ml-6 text-gray-700">123 Coffee Street, Downtown, City 12345</p>
+      </div>
+
+      <div class="mb-3">
+        <p class="font-semibold flex items-center gap-2">
+          <i class="bi bi-telephone text-yellow-600"></i> Phone
+        </p>
+        <p class="ml-6 text-gray-700">(+855): 0972325094</p>
+    </div>
+
+    <div>
+      <p class="font-semibold flex items-center gap-2">
+        <i class="bi bi-clock text-yellow-600"></i> Hours
+      </p>
+      <p class="ml-6 text-gray-700">Mon–Fri: 6:00 AM – 9:00 PM</p>
+      <p class="ml-6 text-gray-700">Sat–Sun: 7:00 AM – 10:00 PM</p>
+    </div>
+  </div>
+
+  <!-- Image Preview -->
+    <div class="w-full md:w-1/2 shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+      <img src="../src/IMAGE/Caf'e.jpg" alt="Store Interior" class="rounded-lg shadow-md object-cover w-full h-full" />
+    </div>
+  </div>
+
+  <main id="products" class="bg-yellow-50 h-full p-6 w-[100%] m-auto flex flex-wrap mt-12 justify-center items-center gap-6 cursor-pointer">
+    <!-- Product Card -->
+     <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Wild berry tea shake.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Wild berry tea shak</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$2.75</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/strawberry tea shake.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Strawberry tea shake</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$3.25</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Butterfly milk tea.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Butterfly milk tea</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$1.75</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Banana smoothie.avif" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Banana smoothie</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$2.90</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer" >Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Kiwi soda.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Kiwi soda</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$5.25</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Grenn tea frappe.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Grenn tea frappe</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$2.85</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Passion Cream.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Passion Cream</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$2.75</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Mojito.webp" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Mojito</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$2.90</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Iced Milo.avif" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Iced Milo</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$1.90</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition duration-300 max-w-xs w-full">
+      <img src="../src/IMAGE/Milk Teas.jpg" alt="Product" class="w-full h-48 object-cover rounded-t-lg" />
+      <div class="p-4">
+        <h2 class="text-lg font-semibold">Milk Teas</h2>
+        <p class="text-sm text-gray-600 mt-2">កាហ្វេត្រជាក់ស្រស់ស្រាយ សម្រាប់ថ្ងៃក្ដៅៗ។</p>
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-4 gap-2">
+          <span class="text-yellow-600 text-2xl font-bold">$4.5</span>
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-gray-300 w-full sm:w-auto cursor-pointer">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <!-- ចង់បន្ថែមបន្ថែម Card ផ្សេងទៀតគ្រាន់តែចម្លង block ទៅបន្ត -->
+  </main>
+
+  <div class="flex justify-center gap-4 mt-4">
+    <p class="text-lg text-blue-800 mt-14 ">© 2016 SCN COFFEE. All rights reserved.</p>
+  </div>
+
+  <!-- Store Information Block -->
+  <div class="w-full md:flex md:justify-center md:items-start gap-6 bg-white p-6 rounded-lg shadow-md">
+  <!-- Info Card -->
+    <div class="w-full md:w-1/2 shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+      <img src="../src/IMAGE/ហាង​ កាហ្វេ.jpg" alt="Store Interior" class="rounded-lg shadow-md object-cover w-full h-full" />
+    </div>
+  <!-- Image Preview -->
+  <div class="w-full md:w-1/2 shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+    <img src="../src/IMAGE/kafee.jpg" alt="Store Interior" class="rounded-lg shadow-md object-cover w-full h-full" />
+  </div>
+</div>
+
+  <footer class="bg-[#7B3F00] text-yellow-100 py-10 px-6 md:px-16 mt-20 cursor-pointer">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center space-x-2 mb-3">
+          <i class="bi bi-cup-hot text-yellow-300 text-2xl"></i>
+          <span class="text-xl font-bold text-white">SCN COFFEE</span>
+        </div>
+        <p class="text-sm text-yellow-200 leading-relaxed">
+          Your neighborhood coffee shop serving the finest brews since 2016.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:underline">Home</a></li>
+          <li><a href="#" class="hover:underline">Menu</a></li>
+          <li><a href="#" class="hover:underline"></a>Login</li>
+          <li><a href="#" class="hover:underline">Location</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-3">Contact Info</h3>
+        <p class="text-sm">123 Coffee Street</p>
+        <p class="text-sm">Downtown, City 12345</p>
+        <p class="text-sm mt-2">(+855) 972325094</p>
+        <p class="text-sm">Channa@gmail.com</p>
+      </div>
+
+      <!-- Hours -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-3">Hours</h3>
+        <p class="text-sm">Mon–Fri: 6:00 AM – 9:00 PM</p>
+        <p class="text-sm">Sat–Sun: 7:00 AM – 10:00 PM</p>
+      </div>
+    </div>
+
+    <div class="border-t border-yellow-200 mt-10 pt-4 text-center text-sm text-yellow-300">
+      © 2016 SCN COFFEE. All rights reserved.
+    </div>
+  </footer>
+
+  
+</body>
+</html>

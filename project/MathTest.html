@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher App</title>
+
+    <!-- Tailwind CSS សម្រាប់រចនាតាម utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Inter សម្រាប់ UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* កំណត់ font និងផ្ទៃខាងក្រោយ */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+
+        /* Card shadow របស់ UI */
+        .card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Button animation */
+        .btn {
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Prevent resize textarea */
+        textarea {
+            resize: none;
+        }
+    </style>
+</head>
+
+<body class="p-4 md:p-8 flex items-center justify-center min-h-screen">
+
+<!-- Card កណ្តាល -->
+<div class="card bg-white rounded-xl w-full max-w-4xl p-6 md:p-10 border border-gray-100">
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-gray-800 mb-2 text-center">
+        លេខសម្ងាត់សេសារ (Caesar Cipher)
+    </h1>
+
+    <p class="text-gray-500 mb-8 text-center">
+        អ៊ិនគ្រីប និងឌីគ្រីបអត្ថបទដោយប្រើកូនសោ k និងម៉ូឌុល ២៦។
+    </p>
+
+    <!-- Input Area -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        <!-- Text input -->
+        <div class="md:col-span-2">
+            <label for="inputText" class="block text-sm font-medium text-gray-700 mb-1">
+                បញ្ចូលអត្ថបទ (Plain/Cipher Text)
+            </label>
+
+            <textarea id="inputText" rows="4"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500"
+                      placeholder="បញ្ចូលអក្សរធំ A–Z..."></textarea>
+        </div>
+
+        <!-- Key input + buttons -->
+        <div>
+            <label for="key" class="block text-sm font-medium text-gray-700 mb-1">
+                កូនសោ k (Key)
+            </label>
+
+            <!-- Key number -->
+            <input type="number" id="key" value="70"
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 mb-4">
+
+            <!-- Buttons -->
+            <div class="space-y-2">
+                <button onclick="performOperation('encrypt')"
+                        class="btn w-full bg-blue-600 text-white font-semibold py-3 rounded-lg">
+                    🔑 អ៊ិនគ្រីប (Encrypt)
+                </button>
+
+                <button onclick="performOperation('decrypt')"
+                        class="btn w-full bg-green-600 text-white font-semibold py-3 rounded-lg">
+                    🔓 ឌីគ្រីប (Decrypt)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Output area -->
+    <div id="outputArea" class="bg-gray-50 border border-gray-200 rounded-lg p-5">
+        <h2 class="text-xl font-bold text-gray-800 mb-3">លទ្ធផល</h2>
+
+        <!-- Cipher text result -->
+        <div id="resultText"
+             class="text-2xl font-mono text-indigo-700 break-words min-h-[3rem] flex items-center">
+        </div>
+
+        <!-- Explanation text -->
+        <div id="explanation"
+             class="mt-4 text-sm text-gray-600 border-t border-gray-200 pt-3"></div>
+    </div>
+
+</div>
+
+<script>
+    /**
+     * មុខងារ Caesar Cipher
+     * text  = អត្ថបទបញ្ចូល (Plain/Cipher)
+     * key   = តម្លៃ k
+     * mode  = encrypt ឬ decrypt
+     */
+    function caesarCipher(text, key, mode) {
+
+        const alphabetSize = 26;   // ចំនួនអក្សរ A–Z
+
+        // shift = k mod 26
+        let shift = key % alphabetSize;
+
+        // ប្រសិនជា decrypt → ត្រូវបម្លែងទិស
+        if (mode === 'decrypt') {
+            shift = (alphabetSize - shift) % alphabetSize;
+        }
+
+        let result = '';
+
+        // Loop ចូលតួអក្ស្រទាំងអស់
+        for (let i = 0; i < text.length; i++) {
+            let char = text[i];
+
+            // Check only A–Z
+            if (char >= 'A' && char <= 'Z') {
+
+                const offset = 'A'.charCodeAt(0);  // ASCII 65
+
+                // បំប្លែងអក្សរទៅលេខ 0–25
+                let P = char.charCodeAt(0) - offset;
+
+                // (P + shift) mod 26
+                let C = (P + shift) % alphabetSize;
+
+                // បម្លែងត្រឡប់ទៅអក្សរ
+                char = String.fromCharCode(C + offset);
+            }
+
+            result += char; // បញ្ចូលទៅលទ្ធផល
+        }
+
+        return result;
+    }
+
+    /**
+     * មុខងារដំណើរការ Encrypt/Decrypt
+     */
+    function performOperation(mode) {
+
+        const inputText = document.getElementById('inputText').value.toUpperCase();
+        const keyInput = document.getElementById('key').value;
+
+        const resultTextElement = document.getElementById('resultText');
+        const explanationElement = document.getElementById('explanation');
+
+        // ពិនិត្យ key
+        if (keyInput === '' || isNaN(parseInt(keyInput))) {
+            resultTextElement.innerHTML =
+                '<span class="text-red-500">❌ សូមបញ្ចូល Key ដែលជាលេខ!</span>';
+            explanationElement.textContent = '';
+            return;
+        }
+
+        const key = parseInt(keyInput);
+        const effectiveKey = key % 26; // k mod 26
+
+        // run cipher function
+        const outputText = caesarCipher(inputText, key, mode);
+
+        // បង្ហាញលទ្ធផល
+        resultTextElement.textContent = outputText;
+
+        // បង្ហាញការពន្យល់
+        let explanation = `អ្នកបានប្រើ Key = ${key}។ `;
+
+        if (key > 26 || key < 0) {
+            explanation += `Key ដែលមានប្រសិទ្ធភាព = ${effectiveKey} (k mod 26)។ `;
+        } else {
+            explanation += `Key មានប្រសិទ្ធភាព = ${effectiveKey}។ `;
+        }
+
+        if (mode === 'encrypt') {
+            explanation += `ការអ៊ិនគ្រីប: រំកិលអក្សរ ${effectiveKey} ចំហៀងទៅមុខ។`;
+        } else {
+            const decryptShift = (26 - effectiveKey) % 26;
+            explanation += `ការឌីគ្រីប: រំកិល ${decryptShift} ចំហៀងទៅមុខ (ឬថយក្រោយ ${effectiveKey})។`;
+        }
+
+        explanationElement.innerHTML = explanation;
+    }
+</script>
+
+</body>
+</html>
